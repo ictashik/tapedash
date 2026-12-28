@@ -23,6 +23,8 @@ TapeDash is a free, open-source, strictly offline Flutter app. It reads your car
 - **Trips, fill-ups and fuel calibration.** Log a fill-up and the fuel estimate calibrates itself against the real litres. Numbers are labelled as estimates, with confidence shown.
 - **Fault codes.** Read, look up and (when stopped) clear stored and pending codes.
 - **Engine sound (optional).** A synthesised engine note that says only what the tach says. Off by default.
+- **Google Maps' next turn on the HUD (optional).** Maps does the routing, over its own connection. TapeDash reads its notification and shows the arrow, the distance, the instruction and the ETA. It sends Maps nothing, stores nothing, and is off until you switch it on. See [docs/NAV.md](docs/NAV.md).
+- **On a watch, too.** The same APK runs on Wear OS with its own round screens and talks to the adapter itself. Trips move between phone and watch as a file ([docs/EXCHANGE.md](docs/EXCHANGE.md)).
 - **GPS only.** No adapter? The speed, distance and time from the phone's GPS alone. (There is no demo mode: the app never shows simulated data as if it were your car.)
 
 ## Principles
@@ -40,8 +42,9 @@ TapeDash is a free, open-source, strictly offline Flutter app. It reads your car
 
 | | |
 |---|---|
-| Built and tested on the simulator | Dashboard, HUD, trips, fuel and money, coach, Review, History, Garage, Diagnostics, onboarding |
+| Built and tested on the simulator | Dashboard, HUD, trips, fuel and money, coach, Review, History, Garage, Diagnostics, onboarding, the watch screens, Maps' turns on the HUD |
 | Run on real hardware | A BLE adapter in one car, over two long drives. WiFi and Bluetooth Classic adapters have **not** been tried on a real car yet. |
+| Not yet tried for real | The watch screens have run only on an emulator. Maps' turns have been read on a phone with a faked GPS, not on a drive. |
 | Not built yet | Offline map under the route, F-Droid metadata, a signed release. See [docs/STATUS.md](docs/STATUS.md). |
 
 [docs/STATUS.md](docs/STATUS.md) is blunt about what has and has not been verified. If you try TapeDash on your own car, your report is genuinely useful: see [Contributing](#contributing).
@@ -100,6 +103,9 @@ lib/
   coach/       event detection, sweet spot, tips
   trips/       trip lifecycle and storage
   sound/       the engine sound synth (pure Dart)
+  insights/    what the trips add up to (pure Dart)
+  nav/         the next turn from a navigation app's notification (pure Dart)
+  exchange/    the export and import file (pure Dart)
   platform/    Dart side of the thin Kotlin channels (GPS, Bluetooth, device, audio)
   ui/          the design system, pages, HUD, Design Lab
 android/       the Kotlin channels
@@ -121,6 +127,8 @@ The layering rules (what may import what) are enforced by tests. The full archit
 | [docs/DECISIONS.md](docs/DECISIONS.md) | The choices made, and why. |
 | [docs/DEV_SETUP.md](docs/DEV_SETUP.md) | Toolchain, building, emulators and phones. |
 | [docs/HARDWARE_HANDOFF.md](docs/HARDWARE_HANDOFF.md) | How to test on a real adapter and car, and what to report back. |
+| [docs/NAV.md](docs/NAV.md) | Google Maps' turns on the HUD: what is read, what was tested, what is owed. |
+| [docs/EXCHANGE.md](docs/EXCHANGE.md) | The file that carries trips and settings between devices. |
 | [docs/SURVEY.md](docs/SURVEY.md) | The survey drive: read everything the car's ECUs will say, to a file, to find out what TapeDash could show. |
 | [recordings/README.md](recordings/README.md) | The session log format and how replay works. |
 
